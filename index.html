@@ -13,8 +13,8 @@
    COLOUR sage ground, sunset peach + blossom pink, deep pine ink/accent, dusk purple; night = indigo dusk
    TYPE Zen Maru Gothic (rounded, anime-poster feel) + DM Sans
    LAYOUT full-screen scene with name in the open sky top-left; phone: same scene, text on top, chips below */
-:root{color-scheme:light dark;--bg:light-dark(#e3e7da,#1a1f2e);--bg2:light-dark(#d5dccb,#212739);--card:light-dark(#f7f6f0,#2a3146);--ink:light-dark(#1b2420,#eeedf5);--mute:light-dark(#525d57,#adb2c6);--line:light-dark(#b9c2ae,#3d4561);--acc:light-dark(#2c5b4c,#9fd8c3);--pink:light-dark(#d9708f,#f2a8bf);--peach:light-dark(#ee9b6c,#f5b58f);--dusk:light-dark(#5a4a8c,#b9aaf2);--red:#d8463a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#e3e7da,#1a1f2e);--bg2:light-dark(#d5dccb,#212739);--card:light-dark(#f7f6f0,#2a3146);--ink:light-dark(#1b2420,#eeedf5);--mute:light-dark(#525d57,#adb2c6);--line:light-dark(#b9c2ae,#3d4561);--acc:light-dark(#2c5b4c,#9fd8c3);--pink:light-dark(#d9708f,#f2a8bf);--peach:light-dark(#ee9b6c,#f5b58f);--dusk:light-dark(#5a4a8c,#b9aaf2);--red:#d8463a}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:clip}
@@ -66,16 +66,16 @@ nav .links a:hover{background:color-mix(in srgb,var(--card) 70%,transparent)}
 .sun{fill:light-dark(#fff4e4,#f6e7c8);animation:glow 7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes glow{50%{transform:scale(1.05)}}
 .ring{fill:none;stroke:light-dark(#fff4e4,#f6e7c8);opacity:.35}
-.cl{fill:light-dark(#fffaf3,#ffffff);opacity:light-dark(.85,.18);animation:drift 60s linear infinite}
+.cl{fill:light-dark(#fffaf3,#ffffff);opacity:.85;animation:drift 60s linear infinite}
 .cl2{animation-duration:85s;animation-delay:-40s}
 @keyframes drift{from{transform:translateX(-300px)}to{transform:translateX(1400px)}}
-.far{fill:light-dark(#c3cdb9,#45436a)}.sky{fill:light-dark(#9aab9f,#34355a)}.win{fill:light-dark(#fff2d6,#ffd98a);opacity:light-dark(.0,.9)}
+.far{fill:light-dark(#c3cdb9,#45436a)}.sky{fill:light-dark(#9aab9f,#34355a)}.win{fill:light-dark(#fff2d6,#ffd98a);opacity:0}
 .mid{fill:light-dark(#8fae96,#2d3a57)}.near{fill:light-dark(#5a826d,#202a3d)}.post{fill:light-dark(#6f8a7a,#2a3550)}
 .rail{stroke:light-dark(#4a5f54,#59627f);stroke-width:4}
 .mesh{fill:url(#mesh);stroke:#fff;stroke-width:1.5;opacity:.85}
 @keyframes ride{from{transform:translateX(-320px)}to{transform:translateX(1500px)}}
 .trunk{fill:light-dark(#5c4438,#2b2133)}.bl{fill:var(--pink)}.bl2{fill:light-dark(#f4bccb,#d58aa8)}
-.rays{fill:light-dark(#fff6e8,#f6e7c8);opacity:light-dark(.35,.12);animation:spin 120s linear infinite}
+.rays{fill:light-dark(#fff6e8,#f6e7c8);opacity:.35;animation:spin 120s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .cfl{fill:light-dark(#4d735f,#1c2536)}.cln{stroke:light-dark(#e9efe3,#7f8aa8);stroke-width:3;opacity:.8}
 .pole{fill:light-dark(#3c4a44,#5a6585)}.board{fill:light-dark(#f7f6f0,#cfd6ea)}.net{stroke:#fff;stroke-width:2;opacity:.9}
@@ -361,9 +361,9 @@ let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
 const C={pub:'#a94a32',fin:'#5a4a8c',en:'#8a6514',tr:'#1d6a6c',uni:'#a33d60'};
 const S={pub:'Public sector',fin:'Finance',en:'Energy',tr:'Transit',uni:'University'};
 const jobs=[
-{yr:'2023',org:'RCMP',short:'Help Desk',s:'pub',when:'May – Aug 2023',full:'Royal Canadian Mounted Police, Help Desk',title:'Technical Analyst Intern',big:'5+ tickets a day',pts:['Handled 5+ tickets and 5 to 10 support calls a day, fixing software, hardware and connectivity issues for RCMP staff.','Traced problems to their root cause so the same issue did not keep coming back.'],tags:['Technical support','Troubleshooting']},
+{yr:'2023',org:'Govt of Canada',short:'RCMP Help Desk',s:'pub',when:'May – Aug 2023',full:'Government of Canada, Royal Canadian Mounted Police (RCMP)',title:'Technical Analyst Intern',big:'5+ tickets a day',pts:['Handled 5+ tickets and 5 to 10 support calls a day, fixing software, hardware and connectivity issues for RCMP staff.','Traced problems to their root cause so the same issue did not keep coming back.'],tags:['Technical support','Troubleshooting']},
 {yr:'2023',org:'Interac',short:'Change Mgmt',s:'fin',when:'Sept – Dec 2023',full:'Interac Corporation',title:'IT Change Management Analyst',big:'Guarding production',pts:['Reviewed and approved IT change requests in ServiceNow for production payment systems, so only complete, ITIL-compliant changes reached senior review.','Took part in the technical change advisory board (TCAB) and sat in on enterprise CAB meetings.','Wrote a Python (pandas) script that merged multiple Excel files into one output, replacing manual copy-paste.'],tags:['ServiceNow','ITIL','Python','pandas','Jira','Agile']},
-{yr:'2024',org:'RCMP',short:'Programmer Analyst',s:'pub',when:'Jan – Apr 2024',full:'Royal Canadian Mounted Police, Integrated Information Service',title:'Programmer Analyst (part-time)',big:'Manual → automated',pts:['Built Java programs with XPath that load XML config data straight into a database, replacing manual data entry.','Ran automated Bash health checks on servers to catch problems before they affected users.'],tags:['Java','XPath','Bash','Linux']},
+{yr:'2024',org:'Govt of Canada',short:'RCMP Programmer Analyst',s:'pub',when:'Jan – Apr 2024',full:'Government of Canada, RCMP Integrated Information Service',title:'Programmer Analyst (part-time)',big:'Manual → automated',pts:['Built Java programs with XPath that load XML config data straight into a database, replacing manual data entry.','Ran automated Bash health checks on servers to catch problems before they affected users.'],tags:['Java','XPath','Bash','Linux']},
 {yr:'2024–25',org:'Atura Power (OPG)',short:'Automation & Dev',s:'en',when:'May 2024 – Aug 2025',full:'Atura Power (Ontario Power Generation)',title:'Automation & Software Development Intern',big:'Days → 1 click',pts:['Built a Python desktop app that turned a multi-day paper process into one-click provisioning, used across the entire Commercial team.','Automated the day-ahead offer emails from IESO market data, so Real-Time operators generate them with one button.','Built 3 Power BI dashboards (generator output, outages, IESO forecasts) on automated daily, monthly and YTD SQL Server pipelines, replacing manual reports for the Commercial team.','Migrated the Chrome alert extension used by Real-Time Managers to Manifest V3, and presented the team P&L reports.'],tags:['Python','JavaScript','Power BI','SQL Server','VBA']},
 {yr:'2026',org:'TTC',short:'Database Admin',s:'tr',when:'May – Aug 2026',full:'Toronto Transit Commission',title:'Database Administrator Intern',big:'8 checks → 1 job',pts:['Combined 8 separate database checks into 1 automated monthly health-check job, with an Excel interface for on-demand reports.','Patched, tuned and provisioned Oracle databases in production through Enterprise Manager.','Validated Prod-to-UAT refreshes and scripted IBM Maximo access audits, cutting manual review time.'],tags:['Oracle','SQL Server','VBA','IBM Maximo']},
 {yr:'Present',org:'TMU',short:'Data Analyst',s:'uni',when:'Sept 2026 – Present',full:'Toronto Metropolitan University, HR Technology team',title:'Data Analyst (part-time)',big:'30+ reports delivered',pts:['Delivered 30+ Excel reports since September for the HR Technology team, HR directors, other TMU departments and senior leadership.','Handle 2+ data requests every shift using Oracle SQL and the HR system (HRIS), clarifying vague requests with stakeholders before building anything.','Combined multiple reports into single views and wrote step-by-step instructions so others can rerun them, tracking every request in ServiceNow.'],tags:['Oracle SQL','HRIS','Excel','ServiceNow']}
